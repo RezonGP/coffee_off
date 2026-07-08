@@ -30,17 +30,21 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-amber-50 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-background flex items-center justify-center p-4">
       <div className="w-full max-w-sm">
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-amber-800 text-white mb-4">
-            <Coffee className="w-8 h-8" />
+          <div className="inline-flex items-center justify-center mb-4">
+            <img
+              src="/logo.jpg"
+              alt="23HAITA Logo"
+              className="w-16 h-16 rounded-2xl object-cover border border-primary/20 shadow-md animate-bounce"
+            />
           </div>
-          <h1 className="text-2xl font-bold text-gray-900">Admin Login</h1>
-          <p className="text-gray-500 text-sm mt-1">Đăng nhập để quản lý cửa hàng</p>
+          <h1 className="text-2xl font-bold text-primary">Admin Login</h1>
+          <p className="text-muted-foreground text-sm mt-1">Đăng nhập để quản lý cửa hàng</p>
         </div>
 
-        <div className="bg-white rounded-2xl border p-6 shadow-sm">
+        <div className="bg-card rounded-2xl border border-primary/10 p-6 shadow-sm">
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-1">
               <Label htmlFor="email">Email</Label>
@@ -50,7 +54,7 @@ const LoginPage = () => {
                   id="email"
                   type="email"
                   placeholder="admin@coffee.com"
-                  className="pl-10"
+                  className="pl-10 border-primary/20"
                   value={form.email}
                   onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))}
                   required
@@ -66,7 +70,7 @@ const LoginPage = () => {
                   id="password"
                   type="password"
                   placeholder="••••••••"
-                  className="pl-10"
+                  className="pl-10 border-primary/20"
                   value={form.password}
                   onChange={(e) => setForm((p) => ({ ...p, password: e.target.value }))}
                   required
@@ -77,7 +81,7 @@ const LoginPage = () => {
             <Button
               type="submit"
               disabled={loading}
-              className="w-full bg-amber-800 hover:bg-amber-700 text-white"
+              className="w-full bg-primary hover:bg-primary/90 text-primary-foreground"
             >
               {loading ? "Đang đăng nhập..." : "Đăng nhập"}
             </Button>

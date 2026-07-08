@@ -86,20 +86,20 @@ const ProductDetailPage = () => {
       </Button>
 
       <div className="grid md:grid-cols-2 gap-10">
-        <div className="aspect-square rounded-xl overflow-hidden bg-amber-50">
+        <div className="aspect-square rounded-xl overflow-hidden bg-primary/5 border border-primary/10">
           <img
             src={product.image_url}
             alt={product.name}
             className="w-full h-full object-cover"
             onError={(e) => {
-              e.target.src = `https://placehold.co/600x600/f5f0e8/92400e?text=${encodeURIComponent(product.name)}`;
+              e.target.src = `https://placehold.co/600x600/F8F6F0/033F15?text=${encodeURIComponent(product.name)}`;
             }}
           />
         </div>
 
         <div className="flex flex-col justify-center space-y-5">
           {product.category && (
-            <Badge variant="secondary" className="w-fit gap-1">
+            <Badge variant="secondary" className="w-fit gap-1 capitalize">
               <Tag className="w-3 h-3" />
               {product.category}
             </Badge>
@@ -111,7 +111,7 @@ const ProductDetailPage = () => {
             {product.description || "Sản phẩm chưa có mô tả."}
           </p>
 
-          <div className="text-4xl font-bold text-amber-800">
+          <div className="text-4xl font-bold text-primary">
             {formatPrice(product.price)}
           </div>
 
@@ -129,7 +129,7 @@ const ProductDetailPage = () => {
             size="lg"
             onClick={handleAddToCart}
             disabled={!product.is_available}
-            className="bg-amber-800 hover:bg-amber-700 text-white gap-2 w-full md:w-auto"
+            className="bg-primary hover:bg-primary/90 text-primary-foreground gap-2 w-full md:w-auto"
           >
             <ShoppingCart className="w-5 h-5" />
             Thêm vào giỏ hàng

@@ -22,13 +22,13 @@ const ProductCard = ({ product }) => {
   return (
     <Card className="group overflow-hidden hover:shadow-lg transition-shadow duration-300">
       <Link to={`/products/${product.id}`}>
-        <div className="overflow-hidden aspect-[4/3] bg-amber-50">
+        <div className="overflow-hidden aspect-[4/3] bg-primary/5">
           <img
             src={product.image_url || "/placeholder-coffee.jpg"}
             alt={product.name}
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
             onError={(e) => {
-              e.target.src = `https://placehold.co/400x300/f5f0e8/92400e?text=${encodeURIComponent(product.name)}`;
+              e.target.src = `https://placehold.co/400x300/F8F6F0/033F15?text=${encodeURIComponent(product.name)}`;
             }}
           />
         </div>
@@ -42,7 +42,7 @@ const ProductCard = ({ product }) => {
         )}
 
         <Link to={`/products/${product.id}`}>
-          <h3 className="font-semibold text-gray-900 hover:text-amber-800 transition-colors line-clamp-1">
+          <h3 className="font-semibold text-gray-900 hover:text-primary transition-colors line-clamp-1">
             {product.name}
           </h3>
         </Link>
@@ -53,7 +53,7 @@ const ProductCard = ({ product }) => {
       </CardContent>
 
       <CardFooter className="p-4 pt-0 flex items-center justify-between">
-        <span className="font-bold text-amber-800 text-lg">
+        <span className="font-bold text-primary text-lg">
           {formatPrice(product.price)}
         </span>
 
@@ -61,7 +61,7 @@ const ProductCard = ({ product }) => {
           size="sm"
           onClick={handleAddToCart}
           disabled={!product.is_available}
-          className="bg-amber-800 hover:bg-amber-700 text-white gap-2"
+          className="bg-primary hover:bg-primary/90 text-primary-foreground gap-2"
         >
           <ShoppingCart className="w-4 h-4" />
           {product.is_available ? "Thêm" : "Hết hàng"}

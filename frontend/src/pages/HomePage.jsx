@@ -7,13 +7,16 @@ import { Search } from "lucide-react";
 
 const CATEGORIES = [
   { value: "all", label: "Tất cả" },
-  { value: "hot", label: "☕ Hot" },
-  { value: "cold", label: "🧊 Cold" },
-  { value: "blend", label: "🥤 Blend" },
+  { value: "matcha", label: "🍵 Matcha" },
+  { value: "coffee", label: "☕ Cà Phê" },
+  { value: "cacao", label: "🍫 Cacao" },
+  { value: "tea", label: "🥤 Trà & Trà Sữa" },
+  { value: "blend", label: "🍧 Đá Xay" },
+  { value: "topping", label: "🍮 Topping" },
 ];
 
 const ProductSkeleton = () => (
-  <div className="rounded-lg overflow-hidden border bg-white animate-pulse">
+  <div className="rounded-lg overflow-hidden border bg-card animate-pulse">
     <div className="aspect-[4/3] bg-gray-200" />
     <div className="p-4 space-y-2">
       <div className="h-4 bg-gray-200 rounded w-1/3" />
@@ -69,8 +72,8 @@ const HomePage = () => {
   return (
     <div>
       <div className="text-center mb-8">
-        <h1 className="text-4xl font-bold text-gray-900 mb-3">☕ Thực Đơn</h1>
-        <p className="text-gray-500 text-lg">Khám phá các loại cà phê đặc sắc của chúng tôi</p>
+        <h1 className="text-4xl font-bold text-primary mb-3">🍵 23HAITA MATCHA</h1>
+        <p className="text-muted-foreground text-lg">Matcha nguyên chất & Đồ uống đặc sắc</p>
       </div>
 
       <form onSubmit={handleSearch} className="flex gap-2 mb-6 max-w-md mx-auto">
@@ -78,12 +81,12 @@ const HomePage = () => {
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
           <Input
             placeholder="Tìm kiếm sản phẩm..."
-            className="pl-9"
+            className="pl-9 border-primary/20"
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
           />
         </div>
-        <Button type="submit" className="bg-amber-800 hover:bg-amber-700 text-white">
+        <Button type="submit" className="bg-primary hover:bg-primary/90 text-primary-foreground">
           Tìm
         </Button>
       </form>
@@ -95,7 +98,7 @@ const HomePage = () => {
             variant={activeCategory === cat.value ? "default" : "outline"}
             size="sm"
             onClick={() => handleCategoryChange(cat.value)}
-            className={activeCategory === cat.value ? "bg-amber-800 hover:bg-amber-700 text-white" : ""}
+            className={activeCategory === cat.value ? "bg-primary hover:bg-primary/90 text-primary-foreground" : "border-primary/20 text-primary hover:bg-primary/5"}
           >
             {cat.label}
           </Button>

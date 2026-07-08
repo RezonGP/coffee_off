@@ -38,3 +38,9 @@ export const uploadApi = {
 export const statsApi = {
   getStats: () => api.get("/stats"),
 };
+
+export const orderApi = {
+  create: (data) => api.post("/orders", data),
+  getAll: () => api.get("/orders"),
+};
+

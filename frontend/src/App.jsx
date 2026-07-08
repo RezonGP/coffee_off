@@ -16,7 +16,7 @@ const App = () => {
     <AuthProvider>
       <CartProvider>
         <BrowserRouter>
-          <div className="min-h-screen bg-amber-50/30">
+          <div className="min-h-screen bg-background">
             <Navbar />
             <main className="max-w-6xl mx-auto px-4 py-8">
               <Routes>

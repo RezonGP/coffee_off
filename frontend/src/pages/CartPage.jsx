@@ -1,15 +1,30 @@
-
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Trash2, Plus, Minus, ShoppingBag } from "lucide-react";
 import { useCart } from "@/store/cartStore.jsx";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
+import { orderApi } from "@/services/api";
 
 const formatPrice = (price) =>
   new Intl.NumberFormat("vi-VN", { style: "currency", currency: "VND" }).format(price);
 
 const CartPage = () => {
   const { cart, totalPrice, updateQuantity, removeFromCart, clearCart } = useCart();
+  const [isCheckingOut, setIsCheckingOut] = useState(false);
+
+  const handleCheckout = async () => {
+    try {
+      setIsCheckingOut(true);
+      await orderApi.create({ items: cart });
+      toast.success("🎉 Đặt hàng thành công!");
+      clearCart();
+    } catch {
+      toast.error("Có lỗi xảy ra khi đặt hàng");
+    } finally {
+      setIsCheckingOut(false);
+    }
+  };
 
   if (cart.length === 0) {
     return (
@@ -20,7 +35,7 @@ const CartPage = () => {
         </h2>
         <p className="text-gray-400 mb-6">Hãy thêm vài ly cà phê vào giỏ nào!</p>
         <Link to="/">
-          <Button className="bg-amber-800 hover:bg-amber-700 text-white">
+          <Button className="bg-primary hover:bg-primary/90 text-primary-foreground">
             Xem thực đơn
           </Button>
         </Link>
@@ -52,77 +67,92 @@ const CartPage = () => {
         {cart.map((item) => (
           <div
             key={item.id}
-            className="flex items-center gap-4 bg-white p-4 rounded-xl border"
+            className="flex gap-3 sm:gap-4 bg-card p-3 sm:p-4 rounded-xl border border-primary/10"
           >
             <img
               src={item.image_url}
               alt={item.name}
-              className="w-20 h-20 object-cover rounded-lg bg-amber-50 flex-shrink-0"
+              className="w-16 h-16 sm:w-20 sm:h-20 object-cover rounded-lg bg-primary/5 flex-shrink-0"
               onError={(e) => {
-                e.target.src = `https://placehold.co/80x80/f5f0e8/92400e?text=☕`;
+                e.target.src = `https://placehold.co/80x80/F8F6F0/033F15?text=🍵`;
               }}
             />
 
-            <div className="flex-1 min-w-0">
-              <h3 className="font-semibold text-gray-900 truncate">{item.name}</h3>
-              <p className="text-amber-800 font-medium">{formatPrice(item.price)}</p>
+            <div className="flex-1 flex flex-col justify-between min-w-0">
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <h3 className="font-semibold text-sm sm:text-base text-gray-900 truncate">
+                    {item.name}
+                  </h3>
+                  <p className="text-primary text-xs sm:text-sm font-medium mt-0.5">
+                    {formatPrice(item.price)}
+                  </p>
+                </div>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="text-red-400 hover:text-red-600 hover:bg-red-50 h-8 w-8 flex-shrink-0"
+                  onClick={() => handleRemove(item)}
+                >
+                  <Trash2 className="w-4 h-4" />
+                </Button>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-2 mt-2">
+                <div className="flex items-center gap-1.5 sm:gap-2">
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    className="h-7 w-7 sm:h-8 sm:w-8"
+                    onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                  >
+                    <Minus className="w-3 h-3" />
+                  </Button>
+
+                  <span className="w-6 sm:w-8 text-center text-sm font-semibold">
+                    {item.quantity}
+                  </span>
+
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    className="h-7 w-7 sm:h-8 sm:w-8"
+                    onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                  >
+                    <Plus className="w-3 h-3" />
+                  </Button>
+                </div>
+
+                <div className="text-right">
+                  <span className="text-xs text-gray-400 mr-1 sm:hidden">Thành tiền:</span>
+                  <span className="font-bold text-sm sm:text-base text-gray-900">
+                    {formatPrice(item.price * item.quantity)}
+                  </span>
+                </div>
+              </div>
             </div>
-
-            <div className="flex items-center gap-2">
-              <Button
-                variant="outline" size="icon"
-                className="h-8 w-8"
-                onClick={() => updateQuantity(item.id, item.quantity - 1)}
-              >
-                <Minus className="w-3 h-3" />
-              </Button>
-
-              <span className="w-8 text-center font-semibold">{item.quantity}</span>
-
-              <Button
-                variant="outline" size="icon"
-                className="h-8 w-8"
-                onClick={() => updateQuantity(item.id, item.quantity + 1)}
-              >
-                <Plus className="w-3 h-3" />
-              </Button>
-            </div>
-
-            <div className="text-right min-w-[90px]">
-              <p className="font-bold text-gray-900">
-                {formatPrice(item.price * item.quantity)}
-              </p>
-            </div>
-
-            {/* Nút xóa */}
-            <Button
-              variant="ghost" size="icon"
-              className="text-red-400 hover:text-red-600 hover:bg-red-50"
-              onClick={() => handleRemove(item)}
-            >
-              <Trash2 className="w-4 h-4" />
-            </Button>
           </div>
         ))}
       </div>
 
-      <div className="bg-white rounded-xl border p-6 space-y-4">
+      <div className="bg-card rounded-xl border border-primary/10 p-6 space-y-4">
         <div className="flex justify-between items-center text-lg">
           <span className="text-gray-600">Tổng cộng:</span>
-          <span className="text-2xl font-bold text-amber-800">
+          <span className="text-2xl font-bold text-primary">
             {formatPrice(totalPrice)}
           </span>
         </div>
 
         <Button
           size="lg"
-          className="w-full bg-amber-800 hover:bg-amber-700 text-white"
-          onClick={() => toast.success("🎉 Đặt hàng thành công! (Tính năng demo)")}
+          className="w-full bg-primary hover:bg-primary/90 text-primary-foreground"
+          onClick={handleCheckout}
+          disabled={isCheckingOut}
         >
-          Đặt hàng ngay
+          {isCheckingOut ? "Đang xử lý..." : "Đặt hàng ngay"}
         </Button>
 
-        <Link to="/" className="block text-center text-sm text-gray-500 hover:text-amber-800">
+        <Link to="/" className="block text-center text-sm text-gray-500 hover:text-primary">
           Tiếp tục mua sắm
         </Link>
       </div>

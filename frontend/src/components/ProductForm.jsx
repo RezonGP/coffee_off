@@ -87,7 +87,7 @@ const ProductForm = ({ open, onClose, onSubmit, initialData, isLoading }) => {
             <Textarea id="description" name="description" value={form.description} onChange={handleChange} rows={3} />
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1">
               <Label htmlFor="price">Giá (VNĐ) *</Label>
               <Input id="price" name="price" type="number" min="0" value={form.price} onChange={handleChange} required />
@@ -97,9 +97,12 @@ const ProductForm = ({ open, onClose, onSubmit, initialData, isLoading }) => {
               <Select value={form.category} onValueChange={(val) => setForm((p) => ({ ...p, category: val }))}>
                 <SelectTrigger><SelectValue placeholder="Chọn danh mục" /></SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="hot">Hot (Nóng)</SelectItem>
-                  <SelectItem value="cold">Cold (Lạnh)</SelectItem>
-                  <SelectItem value="blend">Blend (Xay)</SelectItem>
+                  <SelectItem value="matcha">Matcha</SelectItem>
+                  <SelectItem value="coffee">Cà Phê</SelectItem>
+                  <SelectItem value="cacao">Cacao</SelectItem>
+                  <SelectItem value="tea">Trà & Trà Sữa</SelectItem>
+                  <SelectItem value="blend">Đá Xay</SelectItem>
+                  <SelectItem value="topping">Topping</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -111,28 +114,28 @@ const ProductForm = ({ open, onClose, onSubmit, initialData, isLoading }) => {
             <div className="flex gap-2">
               <Button type="button" size="sm" variant={imageMode === "url" ? "default" : "outline"}
                 onClick={() => setImageMode("url")}
-                className={imageMode === "url" ? "bg-amber-800 text-white" : ""}>
+                className={imageMode === "url" ? "bg-primary text-white" : "border-primary/20 text-primary hover:bg-primary/5"}>
                 <LinkIcon className="w-3 h-3 mr-1" /> Nhập URL
               </Button>
               <Button type="button" size="sm" variant={imageMode === "upload" ? "default" : "outline"}
                 onClick={() => setImageMode("upload")}
-                className={imageMode === "upload" ? "bg-amber-800 text-white" : ""}>
+                className={imageMode === "upload" ? "bg-primary text-white" : "border-primary/20 text-primary hover:bg-primary/5"}>
                 <ImagePlus className="w-3 h-3 mr-1" /> Upload file
               </Button>
             </div>
 
             {imageMode === "url" ? (
-              <Input name="image_url" value={form.image_url} onChange={handleChange} placeholder="https://..." />
+              <Input name="image_url" value={form.image_url} onChange={handleChange} placeholder="https://..." className="border-primary/20" />
             ) : (
               <div className="flex items-center gap-3">
-                <Input type="file" accept="image/*" onChange={handleFileChange} disabled={uploading} />
-                {uploading && <Loader2 className="w-4 h-4 animate-spin text-amber-800" />}
+                <Input type="file" accept="image/*" onChange={handleFileChange} disabled={uploading} className="border-primary/20" />
+                {uploading && <Loader2 className="w-4 h-4 animate-spin text-primary" />}
               </div>
             )}
 
             {/* Preview ảnh */}
             {previewUrl && (
-              <img src={previewUrl} alt="preview" className="w-24 h-24 object-cover rounded-lg border" />
+              <img src={previewUrl} alt="preview" className="w-24 h-24 object-cover rounded-lg border border-primary/20" />
             )}
           </div>
 
@@ -148,8 +151,8 @@ const ProductForm = ({ open, onClose, onSubmit, initialData, isLoading }) => {
           </div>
 
           <DialogFooter className="pt-2">
-            <Button type="button" variant="outline" onClick={onClose}>Hủy</Button>
-            <Button type="submit" disabled={isLoading || uploading} className="bg-amber-800 hover:bg-amber-700 text-white">
+            <Button type="button" variant="outline" onClick={onClose} className="border-primary/20 text-primary hover:bg-primary/5">Hủy</Button>
+            <Button type="submit" disabled={isLoading || uploading} className="bg-primary hover:bg-primary/90 text-primary-foreground">
               {isLoading ? "Đang lưu..." : isEditing ? "Lưu thay đổi" : "Thêm sản phẩm"}
             </Button>
           </DialogFooter>
