@@ -1,0 +1,42 @@
+version: "3.9"
+
+services:
+  # ─── Dịch vụ Database ────────────────────────────────────────────────────
+  postgres_db:
+    image: postgres:16-alpine # Dùng bản alpine cho nhẹ (~80MB)
+    container_name: coffee_shop_db # Tên container để dễ nhận diện
+    restart: unless-stopped # Tự khởi động lại nếu bị crash
+
+    # Biến môi trường: Docker sẽ dùng những giá trị này để tạo DB lần đầu
+    environment:
+      POSTGRES_USER: coffee_user # Username để đăng nhập DB
+      POSTGRES_PASSWORD: coffee_pass # Password
+      POSTGRES_DB: coffee_shop # Tên database sẽ được tạo tự động
+
+    # Ports: "máy thật:máy docker"
+    # Bên ngoài (code NodeJS) dùng cổng 5432 để kết nối vào container
+    ports:
+      - "5432:5432"
+
+    # Volumes: "Lưu data ra ngoài container"
+    # Nếu không có dòng này, mọi data sẽ MẤT khi container bị xóa
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # ─── Dịch vụ pgAdmin (Giao diện web quản lý DB - tiện dùng khi dev) ──────
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: coffee_pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@coffee.com
+      PGADMIN_DEFAULT_PASSWORD: admin123
+    ports:
+      - "5050:80" # Truy cập: http://localhost:5050
+    depends_on:
+      - postgres_db # Chỉ khởi động SAU khi postgres_db sẵn sàng
+
+# Khai báo "volume" được dùng ở trên
+# Docker sẽ tạo một vùng lưu trữ bền vững trên máy thật
+volumes:
+  postgres_data:
